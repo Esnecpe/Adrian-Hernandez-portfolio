@@ -404,14 +404,32 @@ body:not(.user-is-tabbing) a:focus {
 /* ----- Header ----- */
 /* --------------------------------------- */
 
+/* PHONE FIX: the header photo was not showing on phones.
+   1. "background-attachment: fixed" does not work well on iPhones.
+   2. header3.jpg is about 5 MB (7360 x 4912), which is too big for a phone.
+   Phones and tablets now use a smaller photo that scrolls with the page.
+   Computers keep the original photo and fixed effect (see the @media rule below). */
 .header {
+    /* OLD CODE:
     background: linear-gradient(rgba(11, 61, 58, .25), rgba(11, 61, 58, .75)),
         url('./images/header3.jpg');
+    background-attachment: fixed;
+    */
+    background: linear-gradient(rgba(11, 61, 58, .25), rgba(11, 61, 58, .75)),
+        url('./images/header-mobile.jpg');
     height: 100vh;
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
     font-size: var(--font-size-normal);
+}
+
+/* Computers only: wide screen with a mouse */
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+    .header {
+        background-image: linear-gradient(rgba(11, 61, 58, .25), rgba(11, 61, 58, .75)),
+            url('./images/header3.jpg');
+        background-attachment: fixed;
+    }
 }
 
 .header__text {
